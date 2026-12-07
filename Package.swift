@@ -6,6 +6,7 @@ import PackageDescription
 let package = Package(
     name: "AdsGlobalPackage",
     defaultLocalization: "en",
+    platforms: [.iOS(.v13)],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
         .library(
@@ -18,11 +19,11 @@ let package = Package(
     dependencies: [],
     targets: [
         .binaryTarget(name: "PAGAdSDK",
-                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.5.0.4/PAGAdSDK.xcframework.zip",
-                      checksum: "e6edefbcac790164755fe3b0d19492172d9d2cbd21d686a1e9a3e31b3db5759b"),
+                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.6.0.0/PAGAdSDK.xcframework.zip",
+                      checksum: "7c51428408cc502d045547bc900d37d5401638f47be5a29cc1ecba85eb37803b"),
         .binaryTarget(name: "TikTokBusinessSDK",
-                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.5.0.4/TikTokBusinessSDK.xcframework.zip",
-                      checksum: "1ee610d4a6dd77e70b57ca33e8faf3b325f9ea03265f0319061de28695167ccc"),
+                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.6.0.0/TikTokBusinessSDK.xcframework.zip",
+                      checksum: "366c4ca710216741967822b2796760752b4e84e5e2cf8635d45e89f4417f5c74"),
         .target(
             name: "AdsGlobalPackage",
             dependencies: [
