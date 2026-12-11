@@ -14,16 +14,20 @@ let package = Package(
             targets: ["AdsGlobalPackage"]),
         .library(
             name: "TikTokBusinessSDK",
-            targets: ["TikTokBusinessSDK", "AdsGlobalPackage"]),
+            targets: ["TikTokBusinessSDK", "TikTokBusinessSDKSupport"]),
     ],
     dependencies: [],
     targets: [
         .binaryTarget(name: "PAGAdSDK",
-                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.6.0.0/PAGAdSDK.xcframework.zip",
-                      checksum: "7c51428408cc502d045547bc900d37d5401638f47be5a29cc1ecba85eb37803b"),
+                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.6.0.1/revisions/f7592377593527c77006d2f0e72bf0151423910cbd63432ba64508f988e973f0/PAGAdSDK.xcframework.zip",
+                      checksum: "f7592377593527c77006d2f0e72bf0151423910cbd63432ba64508f988e973f0"),
         .binaryTarget(name: "TikTokBusinessSDK",
-                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.6.0.0/TikTokBusinessSDK.xcframework.zip",
-                      checksum: "366c4ca710216741967822b2796760752b4e84e5e2cf8635d45e89f4417f5c74"),
+                      url: "https://sf16-fe-tos-sg.i18n-pglstatp.com/obj/pangle-sdk-static-va/8.6.0.1/revisions/5de3d8edff476b07e26e74eac2a045723537db9870f2215c5ab7bab85dc2f6a9/TikTokBusinessSDK.xcframework.zip",
+                      checksum: "5de3d8edff476b07e26e74eac2a045723537db9870f2215c5ab7bab85dc2f6a9"),
+        .target(
+            name: "TikTokBusinessSDKSupport",
+            dependencies: [.target(name: "TikTokBusinessSDK")],
+            linkerSettings: [.linkedLibrary("z"), .linkedLibrary("sqlite3")]),
         .target(
             name: "AdsGlobalPackage",
             dependencies: [
